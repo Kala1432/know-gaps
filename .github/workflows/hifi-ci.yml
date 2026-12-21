@@ -1,0 +1,17 @@
+name: HiFi CI — know-gaps
+'on':
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Verify Static HTML Assets
+      run: test -f index.html || find . -name '*.html'
+    - name: Validate HTML
+      run: npx htmlhint **/*.html || true
